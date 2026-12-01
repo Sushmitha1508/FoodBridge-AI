@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodBridge AI - Surplus Food Prediction & Redistribution</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="top"><div class="brand"><span class="logo">&#127858;</span>
+  <div><h1>FoodBridge AI</h1><p>Predict surplus food. Feed people, not landfills.</p></div></div>
+  <span class="badge">UN SDG 2 &middot; Zero Hunger</span></header>
+
+<main class="layout">
+ <section>
+  <div class="card"><h2>1. Today's kitchen details</h2>
+   <form id="f" onsubmit="return false;"><div class="grid">
+    <label>Venue type<select name="venue">{% for v,l in venues %}<option value="{{v}}">{{l}}</option>{% endfor %}</select></label>
+    <label>Area<select name="area">{% for a in areas %}<option>{{a}}</option>{% endfor %}</select></label>
+    <label>Date<input type="date" name="date" value="{{ today }}"></label>
+    <label>Usual daily footfall (people)<input type="number" name="footfall" value="400" min="10"></label>
+    <label>Meals prepared today<input type="number" name="prepared" value="520" min="1"></label>
+    <label>Public holiday?<select name="holiday"><option value="0">No</option><option value="1">Yes</option></select></label>
+    <label>Special event nearby?<select name="event"><option value="0">No</option><option value="1">Yes</option></select></label>
+    <label>Rain expected?<select name="rain"><option value="0">No</option><option value="1">Yes</option></select></label>
+   </div><button id="go" class="primary">Predict surplus &amp; find NGOs</button></form></div>
+  <div class="card"><h2>Community impact</h2><div class="stats" id="impact"></div></div>
+  <div class="card chat"><h2>FoodBot <small class="muted">AI assistant</small> <button id="clear" class="link">Clear</button></h2>
+   <div id="log"><div class="bot">Hi! I'm FoodBot. Ask me about your surplus, run a what-if like “what if I cook 300 meals on Saturday?”, or ask about NGOs and food safety.</div></div>
+   <div class="chips" id="chips"></div>
+   <div class="send"><input id="q" placeholder="Type your question..." autocomplete="off"><button id="s" class="primary">Send</button></div></div>
+ </section>
+
+ <section id="results" class="hidden">
+  <div class="card hero">
+   <div class="kpi"><span>Predicted demand</span><b id="k1">-</b><small>meals</small></div>
+   <div class="kpi"><span>Prepared</span><b id="k2">-</b><small>meals</small></div>
+   <div class="kpi hl"><span>Expected surplus</span><b id="k3">-</b><small id="k3s"></small></div>
+   <div class="level" id="level"></div>
+   <p id="advice" class="advice"></p>
+  </div>
+  <div class="row2">
+   <div class="card"><h2>2. NGO matching map</h2><div id="map"></div></div>
+   <div class="card"><h2>3. Suggested allocation</h2><div id="alloc"></div>
+     <button id="don" class="primary">Confirm donation</button><div id="donmsg" class="muted"></div></div>
+  </div>
+  <div class="card"><h2>4. 7-day surplus forecast <small class="muted">(same quantity cooked every day)</small></h2><div id="week"></div></div>
+ </section>
+</main>
+<footer>Built for the Lenovo / Bharat Care AI Capstone Project &middot; NGOs shown are sample data for demonstration. Always follow local food-safety rules when donating.</footer>
+<script>window.IMPACT = {{ impact|tojson }};</script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
